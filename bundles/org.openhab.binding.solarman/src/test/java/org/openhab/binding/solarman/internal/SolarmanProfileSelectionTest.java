@@ -85,14 +85,14 @@ class SolarmanProfileSelectionTest {
     private static Stream<String> legacySelections() throws Exception {
         var names = selectorValues().stream()
                 .filter(value -> !SolarmanBindingConstants.SUNSYNK_INVERTER_TYPES.containsKey(value)).toList();
-        assertEquals(18, names.size());
+        assertEquals(19, names.size());
         return names.stream();
     }
 
     @Test
     void publishedSelectorsUseTheLoggerAndRetiredThingTypesAreRejected() throws Exception {
         var names = selectorValues();
-        assertEquals(23, names.size());
+        assertEquals(24, names.size());
         assertTrue(names.containsAll(SolarmanBindingConstants.SUNSYNK_INVERTER_TYPES.keySet()));
         SolarmanHandlerFactory factory = new SolarmanHandlerFactory(() -> ZoneOffset.UTC);
         for (String name : names) {
