@@ -70,20 +70,20 @@ public final class SolarmanWorkQueue implements AutoCloseable {
     private final LongSupplier nanoTime;
     private final long intervalNanos;
 
-    public SolarmanWorkQueue(ScheduledExecutorService scheduler, Runnable poll, int intervalSeconds,
+    public SolarmanWorkQueue(ScheduledExecutorService scheduler, Runnable poll, int intervalMilliseconds,
             Consumer<Exception> errorHandler) {
-        this(scheduler, poll, intervalSeconds, errorHandler, System::nanoTime);
+        this(scheduler, poll, intervalMilliseconds, errorHandler, System::nanoTime);
     }
 
-    SolarmanWorkQueue(ScheduledExecutorService scheduler, Runnable poll, int intervalSeconds,
+    SolarmanWorkQueue(ScheduledExecutorService scheduler, Runnable poll, int intervalMilliseconds,
             Consumer<Exception> errorHandler, LongSupplier nanoTime) {
         this.nanoTime = nanoTime;
         this.scheduler = scheduler;
-        if (intervalSeconds < 1) {
+        if (intervalMilliseconds < 1) {
             throw new IllegalArgumentException("Refresh interval must be positive");
         }
         this.errorHandler = errorHandler;
-        intervalNanos = TimeUnit.SECONDS.toNanos(intervalSeconds);
+        intervalNanos = TimeUnit.MILLISECONDS.toNanos(intervalMilliseconds);
         writeRefresh = new DebouncedTask(scheduler, this::requestRefresh, Duration.ofSeconds(2));
         task = scheduler.scheduleWithFixedDelay(() -> runCycle(poll), 250, 250, TimeUnit.MILLISECONDS);
     }

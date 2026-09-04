@@ -47,7 +47,7 @@ class SolarmanAdvancedWorkQueueTest {
             }));
             fixture.tick();
             assertEquals(List.of("confirmed"), fixture.calls);
-            fixture.time.addAndGet(TimeUnit.SECONDS.toNanos(29));
+            fixture.time.addAndGet(TimeUnit.MILLISECONDS.toNanos(29));
             fixture.tick();
             assertEquals(List.of("confirmed"), fixture.calls);
             fixture.time.addAndGet(TimeUnit.SECONDS.toNanos(1));

@@ -262,8 +262,8 @@ class SolarmanProfileSelectionTest {
             for (int index = 0; index < parameters.getLength(); index++) {
                 Element parameter = (Element) parameters.item(index);
                 if ("refreshInterval".equals(parameter.getAttribute("name"))) {
-                    assertEquals("1", parameter.getAttribute("min"));
-                    assertEquals("s", parameter.getAttribute("unit"));
+                    assertEquals("200", parameter.getAttribute("min"));
+                    assertEquals("ms", parameter.getAttribute("unit"));
                     found = true;
                 }
             }

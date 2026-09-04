@@ -952,7 +952,7 @@ class SolarmanAdvancedCommandTest {
 
         @Override
         protected SolarmanWorkQueue createWorkQueue(Runnable poll, int interval, Consumer<Exception> errorHandler) {
-            return new SolarmanWorkQueue(testScheduler, poll, interval, error -> {
+            return new SolarmanWorkQueue(testScheduler, poll, interval * 1000, error -> {
                 errors.add(error);
                 errorHandler.accept(error);
             });

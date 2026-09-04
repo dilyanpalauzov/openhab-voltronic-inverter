@@ -50,7 +50,7 @@ class SolarmanWorkQueueTest {
             return mock(ScheduledFuture.class);
         }).when(scheduler).schedule(any(Runnable.class), eq(2000L), eq(TimeUnit.MILLISECONDS));
         List<String> calls = new ArrayList<>();
-        try (SolarmanWorkQueue queue = new SolarmanWorkQueue(scheduler, () -> calls.add("poll"), 30,
+        try (SolarmanWorkQueue queue = new SolarmanWorkQueue(scheduler, () -> calls.add("poll"), 30000,
                 error -> fail(error.getMessage()), () -> 1L)) {
             Objects.requireNonNull(tick.get()).run();
             calls.clear();
@@ -253,7 +253,7 @@ class SolarmanWorkQueueTest {
             queue = new SolarmanWorkQueue(scheduler, () -> {
                 calls.add("poll");
                 onPoll.run();
-            }, interval, error -> calls.add("error"), time::get);
+            }, interval * 1000, error -> calls.add("error"), time::get);
         }
 
         void tick() {
