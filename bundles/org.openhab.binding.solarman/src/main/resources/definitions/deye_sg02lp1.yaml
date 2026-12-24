@@ -156,6 +156,24 @@ parameters:
       rule: 1
       registers: [0x0047]
       icon: 'mdi:battery-minus'
+    - name: "Battery Shut down"
+      class: ""
+      uom: "%"
+      scale: 1
+      rule: 1
+      registers: [0x0073]
+    - name: "Battery Restart"
+      class: ""
+      uom: "%"
+      scale: 1
+      rule: 1
+      registers: [0x0074]
+    - name: "Battery Low"
+      class: ""
+      uom: "%"
+      scale: 1
+      rule: 1
+      registers: [0x0075]
 
     - name: "Battery Status"
       class: ""
