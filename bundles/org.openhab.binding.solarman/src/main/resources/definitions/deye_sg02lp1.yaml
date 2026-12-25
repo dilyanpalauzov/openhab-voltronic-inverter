@@ -554,7 +554,7 @@ parameters:
       state_class: ""
       uom: ""
       scale: 1
-      rule: 1
+      rule: 7
       registers: [0x000E]
       isstr: true
 
